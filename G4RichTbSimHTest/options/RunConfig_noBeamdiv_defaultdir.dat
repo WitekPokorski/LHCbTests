@@ -1,0 +1,21 @@
+0 0 0 0 0 0 0 0 0 1 1 1 0 0 1 1 1 0 0 0
+0 0.975 288.45 0.976 283.65 5 0.0 0.0 
+1 0.737
+1 0 2 3 0 100.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 -5000.0 4.0 400.0 195. 850. 20.0 1 0
+/afs/cern.ch/user/s/seaso/cmtuser/Gauss_v47r0/Sim/RichTbSimH/InputData/Mirror_D200mm_240906.txt
+/afs/cern.ch/work/s/seaso/RichTb_output/prod/MCOutputFile/tbMCdata_pion_20K_NoBeamDivergence_defaultdir_SetK_prod.file
+/afs/cern.ch/work/s/seaso/RichTb_output/prod/MCOutputFile/tbMCdataHisto_pion_20K_NoBeamDivergence_defaultdir_RefInd_SetK.root
+/afs/cern.ch/work/s/seaso/RichTb_output/prod/MCOutputFile/tbMCdatatestntup_pion_20K_NoBeamDivergence_defaultdir_SetK.root
+1 20000 1 2 0 1
+0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 
+0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+0.0 0.0 0.0 0.0 0.0
+0 0.0 0.0
+1 0.0 -1.57
+1
+0.9 1
+/afs/cern.ch/user/s/seaso/cmtuser/Gauss_v47r0/Sim/RichTbSimH/InputData/EffJuraOpt.txt
+/afs/cern.ch/user/s/seaso/cmtuser/Gauss_v47r0/Sim/RichTbSimH/InputData/EffJuraThr7.txt
+/afs/cern.ch/user/s/seaso/cmtuser/Gauss_v47r0/Sim/RichTbSimH/InputData/EffSaleveOpt.txt
+/afs/cern.ch/user/s/seaso/cmtuser/Gauss_v47r0/Sim/RichTbSimH/InputData/EffSaleveThr7.txt
+

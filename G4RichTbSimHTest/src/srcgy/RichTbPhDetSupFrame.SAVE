@@ -1,0 +1,185 @@
+// $Id: $
+// Include files 
+
+
+
+// local
+#include "RichTbPhDetSupFrame.hh"
+#include "RichTbGeometryParameters.hh"
+#include "RichTbMaterial.hh"
+#include "RichTbVessel.hh"
+#include "RichTbHpd.hh"
+#include "G4RotationMatrix.hh"
+#include "G4ThreeVector.hh"
+#include "G4Transform3D.hh"
+#include "G4SubtractionSolid.hh"
+#include "G4Box.hh"
+#include "G4LogicalVolume.hh"
+#include "G4VPhysicalVolume.hh"
+#include "G4PVPlacement.hh"
+#include "RichTbRunConfig.hh"
+#include <vector>
+#include "RichTbMiscNames.hh"
+
+//-----------------------------------------------------------------------------
+// Implementation file for class : RichTbPhDetSupFrame
+//
+// 2003-11-19 : Sajan EASO
+//-----------------------------------------------------------------------------
+
+//=============================================================================
+// Standard constructor, initializes variables
+//=============================================================================
+RichTbPhDetSupFrame::RichTbPhDetSupFrame(RichTbVessel* aVessel  ):
+   NumHpdVol( NumHpds), 
+   HpdVolVect( std::vector<RichTbHpd*>(NumHpds)),
+   ConstructTrackingSwitch(true) {
+
+  MotherVesselOfPhDetSupFrame= aVessel;
+  //  The following is done not as default from the
+  // constructor. This so that one can chane the value of the 
+  // ConstructTracking switch before calling the following.
+  //  constructPhDetSupFrame();
+  
+}
+
+RichTbPhDetSupFrame::~RichTbPhDetSupFrame()
+{
+  ;
+}
+void RichTbPhDetSupFrame::constructPhDetSupFrame() 
+{
+  RichTbMaterial* aMaterial =  RichTbMaterial::getRichTbMaterialInstance();
+  RichTbRunConfig* aRunConfig =  RichTbRunConfig::getRunConfigInstance();
+  std::vector<G4double> aPhDetSupFrameAdditionalShift =
+    aRunConfig->getPhSupFrameAdditionalShift();
+  G4double aPhDetSupFrameAdditionalVertTilt= 
+     aRunConfig->getPhSupFrameAdditionalVertTilt();
+  G4double aPhDetSupFrameAdditionalZRot=
+     aRunConfig->getPhSupFrameAdditionalZRot();
+
+  G4cout<<" PhDetSupFrame OrigXYZ ShiftXYZ  "
+	<< RichTbPhotDetSupXLocation<<"    "
+        << RichTbPhotDetSupYLocation<<"    "
+        <<  RichTbPhotDetSupZLocation<<"    "
+        << aPhDetSupFrameAdditionalShift[0]<< "    "
+        << aPhDetSupFrameAdditionalShift[1]<< "    "
+        << aPhDetSupFrameAdditionalShift[2]<< "    "
+        <<G4endl;
+  G4cout<<"PhdetSupframe original Vert tilt additional verttilt zrot "
+	<< RichTbPhotDetVerticalTilt<<"   "
+        << aPhDetSupFrameAdditionalVertTilt<<"    "
+        << aPhDetSupFrameAdditionalZRot<<G4endl;
+ 
+
+ G4Box * PhDetSupFrameOverallBox 
+   = new G4Box("PhDetSupFrameOverallBox",0.5* RichTbPhotDetSupXSize,
+               0.5*  RichTbPhotDetSupYSize,
+               0.5* RichTbPhotDetSupZSize );
+ 
+
+   G4RotationMatrix   PhDetSupRot;
+   PhDetSupRot.rotateZ(RichTbPhDetSupFrameRotZ+aPhDetSupFrameAdditionalZRot );
+   PhDetSupRot.rotateX(RichTbPhDetSupFrameRotX + 
+           aPhDetSupFrameAdditionalVertTilt );
+   PhDetSupRot.rotateY( RichTbPhDetSupFrameRotY);
+
+   // CHANGED JDICKENS (03/08/05)
+   G4cout << "rotateZ = " << RichTbPhDetSupFrameRotZ << " + " << aPhDetSupFrameAdditionalZRot << G4endl;
+   G4cout << "rotateX = " <<RichTbPhDetSupFrameRotX << " + " << aPhDetSupFrameAdditionalVertTilt << G4endl;
+   G4cout << "rotateY = " << RichTbPhDetSupFrameRotY << G4endl;
+   // END OF CHANGE
+
+   G4ThreeVector PhDetSupLocation( RichTbPhotDetSupXLocation + 
+				   aPhDetSupFrameAdditionalShift[0],
+				   RichTbPhotDetSupYLocation + 
+				   aPhDetSupFrameAdditionalShift[1],
+				   RichTbPhotDetSupZLocation + 
+				   aPhDetSupFrameAdditionalShift[2] );
+
+   G4Transform3D PhDetSupTransform( PhDetSupRot, PhDetSupLocation );
+
+
+   // CHANGED JDICKENS (03/08/05)
+   G4ThreeVector TopRow = PhDetSupRot.rowX();
+   G4ThreeVector MidRow = PhDetSupRot.rowY();
+   G4ThreeVector BotRow = PhDetSupRot.rowZ();
+
+   G4cout << "PhDetSupRot: Rotation" << G4endl;
+   G4cout << "TopRow = (" << TopRow.x() << ", " << TopRow.y() << ", " << TopRow.z() << ")" << G4endl;
+   G4cout << "MidRow = (" << MidRow.x() << ", " << MidRow.y() << ", " << MidRow.z() << ")" << G4endl;
+   G4cout << "BotRow = (" << BotRow.x() << ", " << BotRow.y() << ", " << BotRow.z() << ")" << G4endl;
+
+   G4cout << "Det(R) = " << TopRow.dot( MidRow.cross( BotRow ) ) << G4endl;
+
+   G4cout << "PhDetSupRot: Translation = (" << PhDetSupLocation.x() << ", " << PhDetSupLocation.y()
+	  << ", " << PhDetSupLocation.z() << ")" << G4endl;
+   // END OF CHANGE
+
+
+   G4LogicalVolume*   PhDetSupLog = 
+     new   G4LogicalVolume(PhDetSupFrameOverallBox,
+			   aMaterial->getNitrogenGas(),
+			   "RichTbPhDetLog",0,0,0);
+   G4VPhysicalVolume* PhDetSupPhys =
+     new   G4PVPlacement(PhDetSupTransform,PhDetSupName,
+			 PhDetSupLog, 
+			 MotherVesselOfPhDetSupFrame-> 
+			 getRichTbGasVesselPVol(),
+			 false,0);
+    
+ 
+  RichTbPhDetSupFrameLVol=PhDetSupLog;
+  RichTbPhDetSupFramePVol= PhDetSupPhys;
+  // Now create the Gas quartz window.
+
+  G4Box * GasQuartzWindowBox 
+   = new G4Box("GasQuartzWindowBox",0.5* RichTbGasQuWinXSize,
+               0.5*  RichTbGasQuWinYSize,
+               0.5* RichTbGasQuWinZSize );
+ 
+   G4RotationMatrix   GasQuWinRot;
+   G4ThreeVector GasQuWinPos(RichTbGasQuWinXLocation, RichTbGasQuWinYLocation,
+			     RichTbGasQuWinZLocation);
+   G4Transform3D  GasQuWinTransform( GasQuWinRot,GasQuWinPos );  
+
+  G4LogicalVolume*   GasQuWinLog= 
+    new   G4LogicalVolume(GasQuartzWindowBox,
+                          aMaterial->getRichTbGasWinQuartz(),
+                          "RichTbGasQuWinLog",0,0,0);
+  G4VPhysicalVolume*  GasQuWinPhys=
+      new   G4PVPlacement(GasQuWinTransform,GasQuWinPhysName,
+                          GasQuWinLog, RichTbPhDetSupFramePVol ,
+                          false,0);
+
+  RichTbGasQuWinLVol= GasQuWinLog;
+  RichTbGasQuWinPVol= GasQuWinPhys;
+
+
+  // Now create the Hpds. When the ConstructTracking switch is
+  // true create all the parts of each hpd. When it is
+  // false create only the part of the geometry 
+  // tree needed to create the silicon pixels, as is done
+  // for the ReadOut Geometry.
+
+  for(G4int ihpd=0 ; ihpd<  NumHpdVol; ihpd++) {
+    //    G4cout<<" Now building HPD "<<ihpd<<G4endl;
+    HpdVolVect[ihpd]= new RichTbHpd(ihpd,this);
+     HpdVolVect[ihpd]->constructHpdMasterTree();
+     if(ConstructTrackingSwitch) {       
+     HpdVolVect[ihpd]->constructHpdComponentsLVol();
+     HpdVolVect[ihpd]->constructHpdComponentsPVol();
+     }else {
+       HpdVolVect[ihpd]-> constructHpdSiPixel();
+       
+     }
+     
+     
+  }
+  
+  
+  
+}
+
+
+//=============================================================================

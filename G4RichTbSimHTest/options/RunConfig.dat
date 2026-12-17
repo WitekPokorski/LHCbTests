@@ -1,0 +1,26 @@
+0 0 0 0 2 2 2 2 2 2 2 2 2 1 1 0 0 0 0 0 0 0 0 0 0 0 0
+0 0.975 288.45 0.976 283.65 5 0.0 0.0
+1 0.737 0.1 56287
+1 0 2 3 0 100.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 -5000.0 4.0 400.0 195. 850. 20.0 1 0 -5.0
+InputData/Mirror_D200mm_240906.txt
+RichTbSim_MC.file
+RichTbSim_MC_Histograms.root
+RichTbSim_MC_ntuple.root
+1 1000 1 2 0 1
+0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+0.0 0.0 0.0 0.0 0.0
+0 0.0 0.0
+1 0.0 0.0
+3
+0.9 1
+InputData/EffJuraOpt.txt
+InputData/EffJuraThr7.txt
+InputData/EffSaleveOpt.txt
+InputData/EffSaleveThr7.txt
+InputData/EffJuraOpt_upgradeDummy.txt
+InputData/EffSaleveOpt_upgradeDummy.txt
+InputData/EffJuraTop100.txt
+InputData/EffSaleveTop100.txt
+InputData/EffJuraBottom100.txt
+InputData/EffSaleveBottom100.txt
